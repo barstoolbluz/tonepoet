@@ -1,3 +1,6 @@
 [submodule "crates/tonepoet-true-peak"]
 	path = crates/tonepoet-true-peak
 	url = ../true-peak.git
+[submodule "crates/audioscopy"]
+	path = crates/audioscopy
+	url = ../audioscopy.git

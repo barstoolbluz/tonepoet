@@ -1012,7 +1012,7 @@ pub(crate) fn ordered_roles_from_layout(
     Ok(roles)
 }
 
-fn frame_to_interleaved_f64(frame: &ffmpeg::util::frame::Audio, channels: usize) -> io::Result<Vec<f64>> {
+pub(crate) fn frame_to_interleaved_f64(frame: &ffmpeg::util::frame::Audio, channels: usize) -> io::Result<Vec<f64>> {
     use ffmpeg::util::format::sample::{Sample, Type};
     let samples = frame.samples();
     let total = samples
