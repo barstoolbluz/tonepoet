@@ -1,12 +1,12 @@
 [workspace]
-members = ["crates/tonepoet-backend", "crates/tonepoet-features", "crates/tonepoet-wizard", "crates/sacd-rs", "crates/dvda-demuxer", "crates/dvdvideo", "crates/tui-file-picker", "crates/tonepoet-true-peak", "tonepoet-pipeline"]
+members = ["crates/tonepoet-backend", "crates/tonepoet-features", "crates/tonepoet-wizard", "crates/sacd-rs", "crates/dvda-demuxer", "crates/dvdvideo", "crates/tui-file-picker", "crates/tonepoet-true-peak", "crates/audioscopy", "tonepoet-pipeline"]
 resolver = "2"
 
 [package]
 name = "tonepoet"
 version = "0.5.9"
 edition = "2021"
-rust-version = "1.93"
+rust-version = "1.95"
 description = "Standalone CLI + TUI audio conversion toolkit"
 license = "GPL-3.0-or-later"
 
@@ -16,7 +16,12 @@ license = "GPL-3.0-or-later"
 [profile.release.package.true-peak]
 codegen-units = 1
 
+[patch.crates-io]
+true-peak = { path = "crates/tonepoet-true-peak" }
+
 [dependencies]
+audioscopy = { path = "crates/audioscopy", features = ["persistence"] }
+bincode = "=1.3.3"
 tonepoet-pipeline = { path = "tonepoet-pipeline", features = ["serde"] }
 tonepoet-true-peak = { package = "true-peak", path = "crates/tonepoet-true-peak" }
 fs2 = "0.4"

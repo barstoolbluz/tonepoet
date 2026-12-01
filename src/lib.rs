@@ -1,3 +1,4 @@
+pub mod advanced_analysis;
 pub mod concurrency;
 pub mod config;
 pub mod convert;
